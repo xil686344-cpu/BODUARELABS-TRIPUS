@@ -4,6 +4,8 @@
 
 ![Tripus: destino dentro, viaje completo fuera — itinerario, presupuesto, reservas](docs/screenshot-tripus-es.png)
 
+![demo](docs/demo.gif)
+
 App macOS, tu **agente de viajes de bolsillo**: dile a dónde quieres ir, tus intereses, cuántas personas sois y el presupuesto — lo organiza todo: itinerario día a día, reparto del presupuesto, enlaces de reserva, viajes guardados, exportación. BoduareLabs ©. Funciona en **Catalina (10.15)** y posteriores. **Primero sin conexión**: planificador integrado, sin cuenta, IA opcional.
 
 *Ventana: datos del viaje + intereses, plan generado, panel de presupuesto, botones de reserva, viajes guardados (maqueta fiel al código tkinter).*
