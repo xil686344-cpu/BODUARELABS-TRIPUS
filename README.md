@@ -6,7 +6,7 @@
 
 ![Tripus demo: destination, interests, itinerary, budget — step by step](docs/demo-tripus-en.gif)
 
-macOS desktop app, your **pocket travel agent**: tell it where you want to go, your interests, party size and budget — it organizes everything: day-by-day itinerary, budget split, booking links, saved trips, export. BoduareLabs ©. Runs on **Catalina (10.15)** and later. **Offline-first**: built-in planner, no account, AI optional.
+macOS desktop app, your **pocket travel agent**: tell it where you want to go, your interests, party size and budget — it organizes everything: day-by-day itinerary, budget split, booking links, saved trips, export. BoduareLabs ©. Runs on **Catalina (10.15)** and later — including **Monterey (12)** on Mac Pro 2013 (Trashcan). **Offline-first**: built-in planner, no account, AI optional.
 
 *Window: trip inputs + interests, generated plan, budget panel, booking buttons, saved trips (mockup faithful to the tkinter code).*
 
@@ -18,11 +18,11 @@ macOS desktop app, your **pocket travel agent**: tell it where you want to go, y
 - 🔗 One-click booking search: Google Flights, Skyscanner, Booking, Airbnb, TripAdvisor, Maps
 - 💾 Saved trips (JSON in `lavoro/piani/`), reload with double-click, export to Markdown/TXT
 - 🤖 Optional AI (local Ollama or Claude/OpenAI-compatible) for richer itineraries
-- 🐍 Stdlib Python 3.8 + tkinter only: zero dependencies, runs on Catalina
+- 🐍 Stdlib Python 3.8 + tkinter only: zero dependencies, runs on Catalina and Monterey (Mac Pro 2013 included)
 
 ## Requirements
 
-- macOS **Catalina (10.15)** or later, Python 3.8+
+- macOS **Catalina (10.15)** or later (**Monterey (12)** on Mac Pro 2013 included), Python 3.8+
 - Nothing else for the built-in planner. For AI itineraries (pick one):
   - **Local (free, offline)**: [Ollama](https://ollama.com) + `ollama pull qwen2.5:7b`
   - **Cloud (richer)**: Anthropic or OpenAI-compatible API key
@@ -74,6 +74,16 @@ Only public search URLs are opened in your browser — no accounts linked, no tr
 ## Privacy
 
 Offline mode sends nothing anywhere. With AI/cloud providers, only your trip inputs (destination, interests, budget) are sent to the chosen provider. Internal docs are in Italian (see `docs/GUIDA-PROVIDER.md`).
+
+## Monterey on Mac Pro 2013 (Trashcan): TIPS and WORKAROUNDS
+
+Written for this Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — 6-core Xeon, 64 GB RAM, dual AMD FirePro D500 — running macOS Monterey (12.x)**, the last official macOS for this machine. Catalina is still supported: below are extra notes for Monterey.
+
+- **Right Python**: install 64-bit Intel Python 3.11/3.12 from python.org (NOT system Python, NOT ARM builds). Test: `python3 -c "import tkinter; print('ok')"`.
+- **Launch**: `python3 tripus.py` from Terminal. If the window stays blank, relaunch from Terminal to read the error.
+- **Local AI on CPU**: the D500s don't accelerate models — everything runs on the 6-core CPU. With 64 GB keep browser + model open: use 7B models (`ollama pull qwen2.5:7b`); the first answer is slow, that's normal.
+- **Permissions**: on first launch allow Microphone/Full Disk Access in System Settings → Privacy & Security if requested.
+- **WORKAROUND for `.command` files**: files from GitHub lose the exec bit → `chmod +x *.command` before double-clicking.
 
 ## License
 
