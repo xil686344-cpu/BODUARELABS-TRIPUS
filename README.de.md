@@ -18,11 +18,11 @@ macOS-Desktop-App, dein **Reiseagent für die Tasche**: sag ihm, wohin du willst
 - 🔗 Buchungssuche per Klick: Google Flüge, Skyscanner, Booking, Airbnb, TripAdvisor, Maps
 - 💾 Gespeicherte Reisen (JSON in `lavoro/piani/`), per Doppelklick laden, Export nach Markdown/TXT
 - 🤖 Optionale KI (lokales Ollama oder Claude/OpenAI-kompatibel) für reichere Routen
-- 🐍 Nur Stdlib Python 3.8 + tkinter: null Abhängigkeiten, läuft auf Catalina
+- 🐍 Nur Stdlib Python 3.8 + tkinter: null Abhängigkeiten, läuft auf Catalina und Monterey (Mac Pro 2013 inklusive)
 
 ## Voraussetzungen
 
-- macOS **Catalina (10.15)** oder neuer, Python 3.8+
+- macOS **Catalina (10.15)** oder neuer (**Monterey (12)** auf Mac Pro 2013 inklusive), Python 3.8+
 - Sonst nichts für den eingebauten Planer. Für KI-Routen (eins wählen):
   - **Lokal (gratis, offline)**: [Ollama](https://ollama.com) + `ollama pull qwen2.5:7b`
   - **Cloud (reicher)**: Anthropic- oder OpenAI-kompatibler API-Schlüssel
@@ -74,6 +74,16 @@ Im Browser öffnen sich nur öffentliche Such-URLs — keine verknüpften Konten
 ## Datenschutz
 
 Der Offline-Modus sendet nichts irgendwohin. Mit KI/Cloud gehen nur die Reisedaten (Ziel, Interessen, Budget) an den gewählten Anbieter. Interne Docs sind auf Italienisch (siehe `docs/GUIDA-PROVIDER.md`).
+
+## Monterey auf Mac Pro 2013 (Trashcan): TIPPS und WORKAROUNDS
+
+Gedacht für diesen Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — 6-Kern-Xeon, 64 GB RAM, doppelte AMD FirePro D500 — mit macOS Monterey (12.x)**, dem letzten offiziellen macOS für dieses Gerät. Catalina wird weiterhin unterstützt: unten zusätzliche Hinweise für Monterey.
+
+- **Richtiges Python**: 64-Bit-Intel-Python 3.11/3.12 von python.org installieren (WEDER System-Python NOCH ARM-Builds). Test: `python3 -c "import tkinter; print('ok')"`.
+- **Start**: `python3 tripus.py` im Terminal. Bleibt das Fenster weiß, im Terminal neu starten, um den Fehler zu lesen.
+- **Lokale KI auf CPU**: Die D500 beschleunigen keine Modelle — alles läuft auf der 6-Kern-CPU. Mit 64 GB bleiben Browser + Modell offen: 7B-Modelle (`ollama pull qwen2.5:7b`); die erste Antwort ist langsam, das ist normal.
+- **Rechte**: Beim ersten Start ggf. Mikrofon/Vollzugriff in Systemeinstellungen → Datenschutz & Sicherheit erlauben.
+- **WORKAROUND für `.command`**: GitHub-Dateien verlieren das Ausführungsrecht → `chmod +x *.command` vor dem Doppelklick.
 
 ## Lizenz
 
