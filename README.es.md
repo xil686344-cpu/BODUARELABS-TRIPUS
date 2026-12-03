@@ -6,7 +6,7 @@
 
 ![Demo Tripus: destino, intereses, itinerario, presupuesto — paso a paso](docs/demo-tripus-es.gif)
 
-App macOS, tu **agente de viajes de bolsillo**: dile a dónde quieres ir, tus intereses, cuántas personas sois y el presupuesto — lo organiza todo: itinerario día a día, reparto del presupuesto, enlaces de reserva, viajes guardados, exportación. BoduareLabs ©. Funciona en **Catalina (10.15)** y posteriores. **Primero sin conexión**: planificador integrado, sin cuenta, IA opcional.
+App macOS, tu **agente de viajes de bolsillo**: dile a dónde quieres ir, tus intereses, cuántas personas sois y el presupuesto — lo organiza todo: itinerario día a día, reparto del presupuesto, enlaces de reserva, viajes guardados, exportación. BoduareLabs ©. Funciona en **Catalina (10.15)** y posteriores — **Monterey (12)** en Mac Pro 2013 (Trashcan) incluido. **Primero sin conexión**: planificador integrado, sin cuenta, IA opcional.
 
 *Ventana: datos del viaje + intereses, plan generado, panel de presupuesto, botones de reserva, viajes guardados (maqueta fiel al código tkinter).*
 
@@ -18,11 +18,11 @@ App macOS, tu **agente de viajes de bolsillo**: dile a dónde quieres ir, tus in
 - 🔗 Búsqueda de reservas en un clic: Vuelos Google, Skyscanner, Booking, Airbnb, TripAdvisor, Mapas
 - 💾 Viajes guardados (JSON en `lavoro/piani/`), recarga con doble clic, exporta a Markdown/TXT
 - 🤖 IA opcional (Ollama local o Claude/OpenAI-compatible) para itinerarios más ricos
-- 🐍 Solo stdlib Python 3.8 + tkinter: cero dependencias, funciona en Catalina
+- 🐍 Solo stdlib Python 3.8 + tkinter: cero dependencias, funciona en Catalina y Monterey (Mac Pro 2013 incluido)
 
 ## Requisitos
 
-- macOS **Catalina (10.15)** o posterior, Python 3.8+
+- macOS **Catalina (10.15)** o posterior (**Monterey (12)** en Mac Pro 2013 incluido), Python 3.8+
 - Nada más para el planificador integrado. Para itinerarios con IA (elige uno):
   - **Local (gratis, sin conexión)**: [Ollama](https://ollama.com) + `ollama pull qwen2.5:7b`
   - **Nube (más rico)**: clave API de Anthropic u OpenAI-compatible
@@ -74,6 +74,16 @@ En el navegador solo se abren URL de búsqueda públicas — sin cuentas vincula
 ## Privacidad
 
 El modo sin conexión no envía nada a ningún sitio. Con IA/nube, solo los datos del viaje (destino, intereses, presupuesto) van al proveedor elegido. La documentación interna está en italiano (ver `docs/GUIDA-PROVIDER.md`).
+
+## Monterey en Mac Pro 2013 (Trashcan): TIPS y SOLUCIONES
+
+Pensado para este Mac: **Mac Pro 2013 (MacPro6,1, Trashcan) — Xeon de 6 núcleos, 64 GB de RAM, doble AMD FirePro D500 — con macOS Monterey (12.x)**, el último macOS oficial para esta máquina. Catalina sigue siendo compatible: abajo hay notas adicionales para Monterey.
+
+- **Python correcto**: instala Python 3.11/3.12 Intel de 64 bits desde python.org (NO el Python del sistema, NO compilaciones ARM). Prueba: `python3 -c "import tkinter; print('ok')"`.
+- **Inicio**: `python3 tripus.py` desde la Terminal. Si la ventana queda en blanco, relanza desde la Terminal para leer el error.
+- **IA local en CPU**: las D500 no aceleran modelos — todo corre en la CPU de 6 núcleos. Con 64 GB mantén navegador + modelo abiertos: usa modelos 7B (`ollama pull qwen2.5:7b`); la primera respuesta es lenta, es normal.
+- **Permisos**: en el primer inicio permite Micrófono/Acceso total al disco en Ajustes del Sistema → Privacidad y Seguridad si se piden.
+- **WORKAROUND para `.command`**: los archivos de GitHub pierden el permiso de ejecución → `chmod +x *.command` antes del doble clic.
 
 ## Licencia
 
