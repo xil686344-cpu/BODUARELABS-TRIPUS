@@ -4,6 +4,8 @@
 
 ![Tripus: Ziel rein, komplette Reise raus — Route, Budget, Buchungen](docs/screenshot-tripus-de.png)
 
+![demo](docs/demo.gif)
+
 macOS-Desktop-App, dein **Reiseagent für die Tasche**: sag ihm, wohin du willst, deine Interessen, wie viele ihr seid und das Budget — er organisiert alles: Tages-Route, Budget-Aufteilung, Buchungslinks, gespeicherte Reisen, Export. BoduareLabs ©. Läuft auf **Catalina (10.15)** und neuer. **Zuerst offline**: eingebauter Planer, kein Konto, KI optional.
 
 *Fenster: Reisedaten + Interessen, erzeugter Plan, Budget-Panel, Buchungsbuttons, gespeicherte Reisen (originalgetreues Mockup des tkinter-Codes).*
