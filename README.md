@@ -4,7 +4,7 @@
 
 ![Tripus: destination in, full trip out — itinerary, budget, bookings](docs/screenshot-tripus-en.png)
 
-![demo](docs/demo.gif)
+![Tripus demo: destination, interests, itinerary, budget — step by step](docs/demo-tripus-en.gif)
 
 macOS desktop app, your **pocket travel agent**: tell it where you want to go, your interests, party size and budget — it organizes everything: day-by-day itinerary, budget split, booking links, saved trips, export. BoduareLabs ©. Runs on **Catalina (10.15)** and later. **Offline-first**: built-in planner, no account, AI optional.
 
