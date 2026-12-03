@@ -1,0 +1,11 @@
+{
+  "provider": "ollama",
+  "model": "qwen2.5:7b",
+  "max_tokens_risposta": 1500,
+  "valuta": "EUR",
+  "stile": "bilanciato",
+  "sites": ["voli", "skyscanner", "booking", "airbnb", "tripadvisor",
+            "mappe"],
+  "workspace": "./lavoro",
+  "_nota": "Ollama su 127.0.0.1:11434 con un modello testo: ollama pull qwen2.5:7b. Niente chiave."
+}
